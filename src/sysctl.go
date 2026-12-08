@@ -1,0 +1,31 @@
+package rkaiq
+
+/*
+	#include "sysctl.h"
+	#include <stdlib.h>
+*/
+import "C"
+
+import (
+	"runtime"
+	"unsafe"
+)
+
+
+func (r *RKAIQ) GetSensor(device string) *RKAIQDeviceContext {
+	cStr := C.CString(device)
+	cIqDir := C.CString(r.IqfileDir)
+	defer C.free(unsafe.Pointer(cStr))
+	defer C.free(unsafe.Pointer(cIqDir))
+
+	ctx := C.sysctl_init(cStr, cIqDir)
+	C.sysctl_prepare(ctx, 0, 0, C.AIQ_WORKING_MODE_NORMAL)
+	C.sysctl_start(ctx)
+
+	dev :=  &RKAIQDeviceContext { Device: device, ctx: ctx }
+ 	runtime.AddCleanup(dev, func(ctx *C.aiq_context) {
+		C.sysctl_deinit(ctx)
+	}, dev.ctx)
+ 
+	return dev
+}
