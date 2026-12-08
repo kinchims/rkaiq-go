@@ -1,0 +1,11 @@
+services:
+  rockchip:
+    platform: linux/arm64
+    stdin_open: true
+    tty: true
+    build:
+      context: .
+      args:
+        BASE_IMAGE: kinchims/void:latest
+    volumes:
+      - ../src:/workspace/src

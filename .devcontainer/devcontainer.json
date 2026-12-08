@@ -1,0 +1,9 @@
+{
+  "name": "Dev Container",
+  "workspaceFolder": "/workspace/src",
+  "service": "rockchip",
+  "initializeCommand": "docker run --privileged --rm tonistiigi/binfmt --install arm64",
+  "dockerComposeFile": [
+    "./docker-compose.devcontainer.yaml"
+]
+}
