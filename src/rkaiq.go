@@ -13,13 +13,13 @@ type RKAIQ struct {
 
 type RKAIQDeviceContext struct {
 	Device string
-	ctx *C.aiq_context
+	ctx    *C.aiq_context
 }
 
 func DefaultRKAIQ() *RKAIQ {
-	return &RKAIQ{IqfileDir = "/etc/iqfiles"}
+	return &RKAIQ{IqfileDir: "/etc/iqfiles"}
 }
 
 func NewRKAIQ(iqDirectory string) *RKAIQ {
-	return &RKAIQ{IqfileDir = iqDirectory}
+	return &RKAIQ{IqfileDir: iqDirectory}
 }
