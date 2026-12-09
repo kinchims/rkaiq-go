@@ -2,6 +2,7 @@ package rkaiq
 
 /*
 	#include "sysctl.h"
+	#include "rkaiq.h"
 	#include <stdlib.h>
 */
 import "C"
@@ -28,4 +29,15 @@ func (r *RKAIQ) GetSensor(device string) *RKAIQDeviceContext {
 	}, dev.ctx)
  
 	return dev
+}
+
+func (r *RKAIQDeviceContext) SetScene(scene string, subscene string) bool {
+	cScene := C.CString(scene)
+	defer C.free(unsafe.Pointer(cScene))
+	cSubScene := C.CString(subscene)
+	defer C.free(unsafe.Pointer(cSubScene))
+
+	ret := C.sysctl_switch_scene(r.ctx, cScene, cSubScene)
+
+	return ret == 0
 }
