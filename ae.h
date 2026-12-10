@@ -2,6 +2,7 @@
 #define AE_H
 
 #include <stdint.h>
+#include <stdbool.h>
 #include "rkaiq.h"
 
 typedef struct aiq_expQueryInfo_s
