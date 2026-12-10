@@ -12,7 +12,6 @@ import (
 	"unsafe"
 )
 
-
 func (r *RKAIQ) GetSensor(device string) *RKAIQDeviceContext {
 	cStr := C.CString(device)
 	cIqDir := C.CString(r.IqfileDir)
@@ -23,11 +22,12 @@ func (r *RKAIQ) GetSensor(device string) *RKAIQDeviceContext {
 	C.sysctl_prepare(ctx, 0, 0, C.AIQ_WORKING_MODE_NORMAL)
 	C.sysctl_start(ctx)
 
-	dev :=  &RKAIQDeviceContext { Device: device, ctx: ctx }
- 	runtime.AddCleanup(dev, func(ctx *C.aiq_context) {
+	dev := &RKAIQDeviceContext{Device: device, ctx: ctx}
+	runtime.AddCleanup(dev, func(ctx *C.aiq_context) {
+		C.sysctl_stop(ctx)
 		C.sysctl_deinit(ctx)
 	}, dev.ctx)
- 
+
 	return dev
 }
 
