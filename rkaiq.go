@@ -6,14 +6,16 @@ package rkaiq
 #include "sysctl.h"
 */
 import "C"
+import "runtime"
 
 type RKAIQ struct {
 	IqfileDir string
 }
 
 type RKAIQDeviceContext struct {
-	Device string
-	ctx    *C.aiq_context
+	Device  string
+	ctx     *C.aiq_context
+	cleanup runtime.Cleanup
 }
 
 func DefaultRKAIQ() *RKAIQ {
